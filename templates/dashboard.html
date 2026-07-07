@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard - HDI Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>HDI Predictor</h2>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/predict">Predict</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Dashboard</h1>
+    <p>Visual overview of the HDI dataset used to train the model.</p>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>HDI Distribution</h3>
+        <img src="{{ url_for('static', filename='charts/hdi_distribution.png') }}" alt="HDI Distribution">
+      </div>
+
+      <div class="chart-card">
+        <h3>Top 10 Countries by HDI</h3>
+        <img src="{{ url_for('static', filename='charts/top10_countries.png') }}" alt="Top 10 Countries">
+      </div>
+
+      <div class="chart-card">
+        <h3>HDI Category Count</h3>
+        <img src="{{ url_for('static', filename='charts/category_count.png') }}" alt="HDI Category Count">
+      </div>
+
+      <div class="chart-card">
+        <h3>Average HDI by Year</h3>
+        <img src="{{ url_for('static', filename='charts/avg_hdi_by_year.png') }}" alt="Average HDI by Year">
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Built with Flask, Scikit-learn &amp; Matplotlib</p>
+  </footer>
+</body>
+</html>

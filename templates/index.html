@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HDI Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>HDI Predictor</h2>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/predict">Predict</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Predicting a country's place on the development curve.</h1>
+      <p>
+        The Human Development Index ranks nations by health, education, and income —
+        from Low to Very High. This tool uses a Decision Tree model trained on those
+        indicators to estimate where a country sits, instantly.
+      </p>
+      <a href="/predict" class="cta-button">Run a Prediction</a>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-value">{{ metrics.accuracy if metrics else '—' }}%</div>
+          <div class="stat-label">Model Accuracy (test set)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">{{ metrics.n_samples if metrics else '—' }}</div>
+          <div class="stat-label">Countries in Training Data</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4</div>
+          <div class="stat-label">HDI Categories</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h2>How it works</h2>
+      <div class="step">
+        <div class="step-number">01</div>
+        <div class="step-text"><strong>Enter indicators</strong><span>Life expectancy, schooling years, and income per capita.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-number">02</div>
+        <div class="step-text"><strong>Model predicts a category</strong><span>A Decision Tree Classifier trained on historical HDI data scores the input.</span></div>
+      </div>
+      <div class="step">
+        <div class="step-number">03</div>
+        <div class="step-text"><strong>See what drove the result</strong><span>The prediction is explained with the factors that mattered most.</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>Flask · Scikit-learn · Matplotlib</p></footer>
+</body>
+</html>

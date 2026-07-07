@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Predict — HDI Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>HDI Predictor</h2>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/predict">Predict</a>
+      <a href="/dashboard">Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Predict HDI Category</h1>
+    <p style="color:var(--text-muted)">Enter values manually, or load a reference country.</p>
+
+    <div class="tool-toggle">
+      <button id="tabSingle" class="active" onclick="showTab('single')">Single Prediction</button>
+      <button id="tabCompare" onclick="showTab('compare')">Compare Countries</button>
+    </div>
+
+    <!-- SINGLE PREDICTION -->
+    <div id="panelSingle">
+      <form class="predict-form" id="predictForm">
+        <label for="sampleCountry">Load a Reference Country (optional)</label>
+        <select id="sampleCountry">
+          <option value="">— Manual entry —</option>
+          {% for c in sample_countries %}
+          <option value="{{ c }}">{{ c }}</option>
+          {% endfor %}
+        </select>
+
+        <label for="life_expectancy">Life Expectancy (years)</label>
+        <input type="number" step="0.1" id="life_expectancy" required>
+
+        <label for="mean_schooling">Mean Years of Schooling</label>
+        <input type="number" step="0.1" id="mean_schooling" required>
+
+        <label for="expected_schooling">Expected Years of Schooling</label>
+        <input type="number" step="0.1" id="expected_schooling" required>
+
+        <label for="gni_per_capita">GNI per Capita (USD)</label>
+        <input type="number" step="1" id="gni_per_capita" required>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      <div id="resultBox"></div>
+    </div>
+
+    <!-- COMPARE -->
+    <div id="panelCompare" style="display:none">
+      <form class="compare-form" id="compareForm">
+        <label for="countryA">Country A</label>
+        <select id="countryA">
+          {% for c in sample_countries %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+        </select>
+        <label for="countryB">Country B</label>
+        <select id="countryB">
+          {% for c in sample_countries %}<option value="{{ c }}" {% if loop.index==2 %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+        <button type="submit">Compare</button>
+      </form>
+      <div id="compareResult"></div>
+    </div>
+  </main>
+
+  <footer><p>Flask · Scikit-learn · Matplotlib</p></footer>
+
+  <script>
+    const featureImportances = {{ feature_importances | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
